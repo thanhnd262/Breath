@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breathe ✧ 2027 — Mỗi ngày một chút, theo cách của mình</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond / Playfair Display (Serif) & Plus Jakarta Sans (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              50: '#f4f7f5',
+              100: '#e5ece8',
+              200: '#cddbd2',
+              300: '#a9c1b2',
+              400: '#7e9f8b',
+              500: '#5d816c',
+              600: '#496756',
+              700: '#3c5346',
+              800: '#32443a',
+              900: '#293830',
+            },
+            cream: {
+              50: '#fdfcf9',
+              100: '#f7f4ec',
+              200: '#efe9db',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(at 10% 10%, #e6efe9 0%, transparent 50%),
+                     radial-gradient(at 90% 15%, #f5f0e4 0%, transparent 50%),
+                     radial-gradient(at 50% 85%, #dce8e0 0%, transparent 55%),
+                     linear-gradient(135deg, #eef3ef 0%, #f6f4ec 50%, #e7efe9 100%);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: #293830;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Panels */
+    .glass {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 10px 30px -10px rgba(41, 56, 48, 0.08),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 32px -8px rgba(41, 56, 48, 0.1);
+    }
+
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* Film Strip Aesthetic */
+    .film-strip {
+      position: relative;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 18px 36px -12px rgba(25, 45, 35, 0.35);
+      transform: rotate(-1.6deg);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .film-strip:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+    .film-holes {
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent 10px,
+        rgba(41, 56, 48, 0.22) 10px,
+        rgba(41, 56, 48, 0.22) 20px,
+        transparent 20px,
+        transparent 28px
+      );
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    /* Vinyl Spinning Animation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinSlow 8s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.25);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(93, 129, 108, 0.32);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(93, 129, 108, 0.55);
+    }
+
+    /* Subtle Fade In */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Intro Sparkle & Floating */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-soft {
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+    .intro-ring {
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95) 0%, rgba(182, 232, 208, 0.65) 45%, rgba(244, 206, 220, 0.55) 75%, rgba(255,255,255,0.9) 100%);
+      box-shadow: 0 0 60px rgba(138, 210, 178, 0.45), inset 0 0 40px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Circular Progress Tick Style */
+    .tick-ring {
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage-200 selection:text-sage-900 pb-16">
+
+  <!-- INTRO OVERLAY: VISION BOARD 2027 -->
+  <div id="intro-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+       style="background: radial-gradient(circle at 50% 45%, #eef7f3 0%, #f5eff2 55%, #e5efe9 100%);">
+    <button onclick="closeIntro()" class="absolute top-6 right-6 glass-strong px-4 py-2 rounded-full text-xs font-medium text-sage-800 hover:bg-white transition flex items-center gap-1.5">
+      <span>Vào không gian 2027</span>
+      <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+    </button>
+
+    <div class="relative w-full max-w-4xl flex items-center justify-center min-h-[460px]">
+      <!-- 6 Floating Keywords -->
+      <span class="hidden sm:block absolute left-6 md:left-16 top-16 font-serif italic text-xl md:text-2xl text-sage-700 float-soft" style="animation-delay:0s">✦ Bình yên</span>
+      <span class="hidden sm:block absolute left-2 md:left-10 top-1/2 -translate-y-1/2 font-serif italic text-xl md:text-2xl text-sage-700 float-soft" style="animation-delay:0.8s">✦ Yêu thương</span>
+      <span class="hidden sm:block absolute left-8 md:left-20 bottom-16 font-serif italic text-xl md:text-2xl text-sage-700 float-soft" style="animation-delay:1.6s">✦ Khám phá</span>
+
+      <span class="hidden sm:block absolute right-6 md:right-16 top-16 font-serif italic text-xl md:text-2xl text-sage-700 float-soft" style="animation-delay:0.4s">✦ Tự do</span>
+      <span class="hidden sm:block absolute right-2 md:right-10 top-1/2 -translate-y-1/2 font-serif italic text-xl md:text-2xl text-sage-700 float-soft" style="animation-delay:1.2s">✦ Trưởng thành</span>
+      <span class="hidden sm:block absolute right-8 md:right-20 bottom-16 font-serif italic text-xl md:text-2xl text-sage-700 float-soft" style="animation-delay:2s">✦ Sáng tạo</span>
+
+      <!-- Center Glowing Circle -->
+      <div class="intro-ring w-72 h-72 sm:w-96 sm:h-96 rounded-full border-4 border-white/80 flex flex-col items-center justify-center text-center p-8 relative">
+        <p class="text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-sage-700/80 font-semibold">Breathe / My Year</p>
+        <span class="text-sage-600 text-lg my-1">✦</span>
+        <h1 class="font-serif text-5xl sm:text-6xl text-sage-900 leading-none font-medium">Vision</h1>
+        <h1 class="font-serif italic text-5xl sm:text-6xl text-sage-600 leading-none mt-1">Board</h1>
+        <p class="text-xs sm:text-sm tracking-[0.35em] text-sage-700 mt-4 font-medium">— 2027 —</p>
+        <button onclick="closeIntro()" class="mt-6 bg-sage-600 hover:bg-sage-700 text-white text-xs font-medium px-5 py-2 rounded-full shadow-md transition">
+          Bắt đầu hành trình
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
+    <div class="max-w-7xl mx-auto glass-strong rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Left Logo -->
+      <button onclick="switchTab('home')" class="flex items-center gap-1.5 text-sage-800 hover:opacity-80 transition shrink-0">
+        <span class="font-serif italic text-xl sm:text-2xl font-semibold tracking-tight">* Breathe</span>
+        <span class="text-sage-500 text-sm">✧</span>
+      </button>
+
+      <!-- Center Pill Menu (Desktop) -->
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-1 bg-sage-100/70 p-1 rounded-full border border-white/80">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-pill px-4 py-1.5 rounded-full text-sm font-medium transition">Home</button>
+        <button data-tab="vision" onclick="switchTab('vision')" class="nav-pill px-4 py-1.5 rounded-full text-sm font-medium transition">Vision</button>
+        <button data-tab="goals" onclick="switchTab('goals')" class="nav-pill px-4 py-1.5 rounded-full text-sm font-medium transition">Goals</button>
+        <button data-tab="action" onclick="switchTab('action')" class="nav-pill px-4 py-1.5 rounded-full text-sm font-medium transition">Action</button>
+        <button data-tab="habits" onclick="switchTab('habits')" class="nav-pill px-4 py-1.5 rounded-full text-sm font-medium transition">Habits</button>
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-pill px-4 py-1.5 rounded-full text-sm font-medium transition">Dashboard</button>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openTaskModal()" class="bg-sage-600 hover:bg-sage-700 text-white text-xs sm:text-sm font-medium px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-sm hover:shadow transition flex items-center gap-1">
+          <span>+ Việc</span>
+        </button>
+        <button onclick="openSettingsModal()" class="glass-soft hover:bg-white/80 text-sage-800 text-xs sm:text-sm font-medium px-3 py-1.5 sm:py-2 rounded-full transition flex items-center gap-1">
+          <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Thiết lập</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Pill Nav -->
+    <div class="md:hidden mt-2 flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+      <button data-tab="home" onclick="switchTab('home')" class="nav-pill-m whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Home</button>
+      <button data-tab="vision" onclick="switchTab('vision')" class="nav-pill-m whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Vision</button>
+      <button data-tab="goals" onclick="switchTab('goals')" class="nav-pill-m whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Goals</button>
+      <button data-tab="action" onclick="switchTab('action')" class="nav-pill-m whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Action</button>
+      <button data-tab="habits" onclick="switchTab('habits')" class="nav-pill-m whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Habits</button>
+      <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-pill-m whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Dashboard</button>
+    </div>
+  </header>
+
+  <!-- SUB HEADER INFO -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between text-xs text-sage-700/80 mb-3">
+    <p id="user-greeting">Mai · Hành trình cùng Breathe · 2027 · <span class="text-sage-600 font-medium">Đã lưu tự động</span></p>
+    <div class="flex items-center gap-3">
+      <p id="today-date-label" class="hidden sm:block font-medium text-sage-700"></p>
+      <button onclick="openIntro()" class="glass-soft hover:bg-white text-sage-700 px-3 py-1 rounded-full text-[11px] font-medium transition">Xem lại intro</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 space-y-6">
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="tab-section space-y-6 animate-fade-up">
+      <!-- Hero Banner: My 2027 -->
+      <div class="relative rounded-3xl overflow-hidden shadow-lg border border-white/60 min-h-[260px] sm:min-h-[300px] flex flex-col lg:flex-row items-center justify-between p-6 sm:p-10 gap-8"
+           style="background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;">
+        <!-- Lush Forest Overlay -->
+        <div class="absolute inset-0" style="background: linear-gradient(105deg, rgba(16,44,32,0.88) 0%, rgba(31,74,55,0.68) 45%, rgba(78,127,104,0.35) 100%);"></div>
+
+        <!-- Decorative Vinyl behind film strip -->
+        <div class="hidden lg:block absolute right-48 -top-16 w-64 h-64 rounded-full shadow-2xl opacity-90 pointer-events-none"
+             style="background: repeating-radial-gradient(#121815 0, #121815 3px, #2a3831 4px, #19211d 6px); border: 2px solid rgba(255,255,255,0.2);">
+          <div class="w-full h-full rounded-full flex items-center justify-center">
+            <div class="w-20 h-20 rounded-full bg-sage-200/80 border-4 border-white/70"></div>
+          </div>
+        </div>
+
+        <!-- Left Text -->
+        <div class="relative z-10 text-white max-w-md space-y-3 text-center lg:text-left">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-sage-100/90 font-medium">My Vision Board / Vol. 01</p>
+          <h1 class="font-serif italic text-5xl sm:text-6xl font-semibold tracking-tight leading-none text-cream-50">My 2027</h1>
+          <p class="text-sm sm:text-base text-sage-100/95 font-light">Mỗi ngày một chút, theo cách của mình.</p>
+          <div class="pt-2 flex flex-wrap gap-2 justify-center lg:justify-start">
+            <button onclick="switchTab('vision')" class="bg-sage-200/95 hover:bg-white text-sage-900 text-xs sm:text-sm font-medium px-4 py-2 rounded-full transition flex items-center gap-1.5 shadow-sm">
+              <span>Vision Board</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Film Strip (3 Aesthetic Frames) -->
+        <div class="relative z-10 w-full max-w-xl">
+          <div class="film-strip rounded-2xl p-2.5 sm:p-3 space-y-2">
+            <div class="film-holes w-full"></div>
+            <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
+              <div class="aspect-[4/3] rounded-lg overflow-hidden bg-sage-100">
+                <img src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?auto=format&fit=crop&w=500&q=80" alt="Tàu điện cổ" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x300/a9c1b2/293830?text=Tram'">
+              </div>
+              <div class="aspect-[4/3] rounded-lg overflow-hidden bg-sage-100">
+                <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=500&q=80" alt="Đạp xe nắng vàng" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x300/cddbd2/293830?text=Cycling'">
+              </div>
+              <div class="aspect-[4/3] rounded-lg overflow-hidden bg-sage-100">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80" alt="Cà phê & tai nghe" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x300/e5ece8/293830?text=Coffee'">
+              </div>
+            </div>
+            <div class="film-holes w-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Heading: Hôm nay -->
+      <div class="flex items-end justify-between border-b border-sage-300/40 pb-2">
+        <h2 class="font-serif italic text-3xl text-sage-800">Hôm nay</h2>
+        <span id="home-date-italic" class="font-serif italic text-sm sm:text-base text-sage-700/80"></span>
+      </div>
+
+      <!-- 3 Cards: Mục tiêu năm, Việc hôm nay, Thói quen -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Card 1: Mục tiêu năm -->
+        <div class="glass rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-sage-200/80 flex items-center justify-center text-sage-700">
+                <i data-lucide="target" class="w-3.5 h-3.5"></i>
+              </span>
+              <h3 class="font-semibold text-sage-800 text-sm sm:text-base">Mục tiêu năm</h3>
+            </div>
+            <button onclick="switchTab('goals')" class="text-xs text-sage-600 hover:text-sage-800 font-medium">Chi tiết →</button>
+          </div>
+          <div class="flex items-center justify-between gap-4 my-auto">
+            <div>
+              <p class="font-serif text-4xl sm:text-5xl text-sage-800 font-medium" id="home-goals-ratio">0 / 0</p>
+              <p class="text-xs text-sage-600 mt-1">mục tiêu đã hoàn thành</p>
+            </div>
+            <!-- SVG Ring -->
+            <div class="relative w-24 h-24 shrink-0">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(126,159,139,0.22)" stroke-width="10" stroke-dasharray="3 4"/>
+                <circle id="home-goals-ring" class="tick-ring" cx="50" cy="50" r="40" fill="none" stroke="#496756" stroke-width="10" stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round"/>
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span id="home-goals-pct" class="font-semibold text-lg text-sage-800">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Việc hôm nay -->
+        <div class="glass rounded-3xl p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-sage-200/80 flex items-center justify-center text-sage-700">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+              </span>
+              <h3 class="font-semibold text-sage-800 text-sm sm:text-base">Việc hôm nay</h3>
+            </div>
+            <button onclick="openTaskModal()" class="text-xs text-sage-600 hover:text-sage-800 font-medium">+ Thêm</button>
+          </div>
+          <div id="home-today-tasks" class="space-y-2 max-h-44 overflow-y-auto pr-1">
+            <!-- JS renders today tasks -->
+          </div>
+        </div>
+
+        <!-- Card 3: Thói quen (Quick Tick T2-CN) -->
+        <div class="glass rounded-3xl p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-sage-200/80 flex items-center justify-center text-sage-700">
+                <i data-lucide="sprout" class="w-3.5 h-3.5"></i>
+              </span>
+              <h3 class="font-semibold text-sage-800 text-sm sm:text-base">Thói quen</h3>
+            </div>
+            <button onclick="switchTab('habits')" class="text-xs text-sage-600 hover:text-sage-800 font-medium">Vườn →</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="text-sage-500">
+                  <th class="text-left font-medium pb-2"></th>
+                  <th class="px-1 pb-2 font-medium">T2</th>
+                  <th class="px-1 pb-2 font-medium">T3</th>
+                  <th class="px-1 pb-2 font-medium">T4</th>
+                  <th class="px-1 pb-2 font-medium">T5</th>
+                  <th class="px-1 pb-2 font-medium">T6</th>
+                  <th class="px-1 pb-2 font-medium">T7</th>
+                  <th class="px-1 pb-2 font-medium">CN</th>
+                </tr>
+              </thead>
+              <tbody id="home-habits-matrix" class="divide-y divide-sage-200/40">
+                <!-- JS renders quick habits matrix -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Shortcut Pills -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <button onclick="switchTab('vision')" class="glass hover:bg-white/90 rounded-2xl py-3 px-4 flex items-center justify-center gap-2 text-sm font-medium text-sage-800 transition hover:-translate-y-0.5">
+          <i data-lucide="image" class="w-4 h-4 text-sage-600"></i> Vision
+        </button>
+        <button onclick="switchTab('goals')" class="glass hover:bg-white/90 rounded-2xl py-3 px-4 flex items-center justify-center gap-2 text-sm font-medium text-sage-800 transition hover:-translate-y-0.5">
+          <i data-lucide="star" class="w-4 h-4 text-sage-600"></i> Goals
+        </button>
+        <button onclick="switchTab('action')" class="glass hover:bg-white/90 rounded-2xl py-3 px-4 flex items-center justify-center gap-2 text-sm font-medium text-sage-800 transition hover:-translate-y-0.5">
+          <i data-lucide="calendar-check" class="w-4 h-4 text-sage-600"></i> Action
+        </button>
+        <button onclick="switchTab('habits')" class="glass hover:bg-white/90 rounded-2xl py-3 px-4 flex items-center justify-center gap-2 text-sm font-medium text-sage-800 transition hover:-translate-y-0.5">
+          <i data-lucide="flower-2" class="w-4 h-4 text-sage-600"></i> Habits
+        </button>
+        <button onclick="switchTab('dashboard')" class="col-span-2 sm:col-span-1 glass hover:bg-white/90 rounded-2xl py-3 px-4 flex items-center justify-center gap-2 text-sm font-medium text-sage-800 transition hover:-translate-y-0.5">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-sage-600"></i> Dashboard
+        </button>
+      </div>
+
+      <!-- Bottom Row: 3 Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Tuần này -->
+        <div class="glass rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-serif italic text-2xl text-sage-800">Tuần này</h3>
+              <p class="text-xs text-sage-500 mt-0.5">Nhịp độ tuần hiện tại</p>
+            </div>
+            <button onclick="switchTab('action')" class="text-xs bg-white/80 hover:bg-white text-sage-700 px-3 py-1 rounded-full border border-sage-200 transition">Mở ngày ↗</button>
+          </div>
+          <div class="my-6 space-y-2">
+            <p class="text-sm text-sage-700"><span id="home-week-done-tasks" class="font-semibold text-sage-900">0</span> / <span id="home-week-total-tasks">0</span> việc hôm nay đã xong</p>
+            <p class="text-xs text-sage-600" id="home-week-habit-summary">0 lượt thói quen đã hoàn thành trong tuần</p>
+            <button onclick="switchTab('dashboard')" class="text-xs text-sage-700 font-medium underline underline-offset-4 hover:text-sage-900 pt-1">Xem tổng quan cả tuần →</button>
+          </div>
+        </div>
+
+        <!-- This week Charts -->
+        <div class="glass rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-serif italic text-2xl text-sage-800">This week</h3>
+            <span class="text-[11px] text-sage-500 font-medium">7 ngày</span>
+          </div>
+          <div class="flex items-center gap-5">
+            <!-- Donut -->
+            <div class="relative w-24 h-24 shrink-0">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(126,159,139,0.2)" stroke-width="11"/>
+                <circle id="home-week-ring" class="tick-ring" cx="50" cy="50" r="38" fill="none" stroke="#6d9c5e" stroke-width="11" stroke-dasharray="238.76" stroke-dashoffset="238.76" stroke-linecap="round"/>
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span id="home-week-pct" class="font-semibold text-lg text-sage-800">0%</span>
+              </div>
+            </div>
+            <!-- 7-Day Bar Chart -->
+            <div id="home-week-bars" class="flex-1 flex items-end justify-between h-24 gap-1.5 pt-2">
+              <!-- JS renders bars -->
+            </div>
+          </div>
+        </div>
+
+        <!-- In my flow (Pomodoro Focus Timer) -->
+        <div class="glass rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-serif italic text-2xl text-sage-800">In my flow</h3>
+            <span class="text-[10px] uppercase tracking-widest text-sage-500 font-semibold">Focus Timer</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 my-2">
+            <!-- Spinning Vinyl -->
+            <div class="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0">
+              <div id="home-vinyl" class="w-full h-full rounded-full vinyl-spin vinyl-paused shadow-md flex items-center justify-center"
+                   style="background: repeating-radial-gradient(#1f2924 0, #1f2924 3px, #2f3e37 4px, #1b241f 6px);">
+                <div class="w-8 h-8 rounded-full overflow-hidden border-2 border-cream-100/80">
+                  <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=150&q=80" alt="Vinyl center" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/5d816c/ffffff?text=♪'">
+                </div>
+              </div>
+            </div>
+
+            <!-- Timer Digits & Controls -->
+            <div class="flex-1 text-center space-y-2">
+              <p id="pomodoro-display" class="font-serif text-4xl font-semibold text-sage-800 tracking-wide">25:00</p>
+              <div class="flex items-center justify-center gap-2">
+                <button onclick="resetPomodoro()" title="Đặt lại" class="w-8 h-8 rounded-full glass-soft hover:bg-white flex items-center justify-center text-sage-700 transition">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="togglePomodoro()" id="pomodoro-toggle-btn" title="Bắt đầu / Tạm dừng" class="w-10 h-10 rounded-full bg-sage-600 hover:bg-sage-700 text-white flex items-center justify-center shadow transition">
+                  <i data-lucide="play" class="w-4 h-4 ml-0.5"></i>
+                </button>
+                <button onclick="setPomodoroMode(5)" title="Nghỉ 5 phút" class="px-2.5 h-8 rounded-full glass-soft hover:bg-white text-[11px] font-medium text-sage-700 transition">5m</button>
+              </div>
+            </div>
+          </div>
+          <p class="font-serif italic text-center text-xs text-sage-600/80 mt-1">Breathe in, breathe out...</p>
+        </div>
+      </div>
+
+      <!-- Mood Palette Strip -->
+      <div class="glass rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-sage-500 font-semibold">My Mood Palette</p>
+          <h3 class="font-serif italic text-2xl text-sage-800">Hôm nay của bạn mang màu gì?</h3>
+        </div>
+        <div id="home-mood-buttons" class="flex flex-wrap gap-2">
+          <!-- JS renders mood chips -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VISION ==================== -->
+    <section id="tab-vision" class="tab-section hidden space-y-6 animate-fade-up">
+      <!-- Header + Letter to myself -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="relative rounded-3xl p-6 overflow-hidden shadow-sm border border-white/80 min-h-[175px] flex flex-col justify-between"
+               style="background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;">
+            <div class="absolute inset-0 bg-gradient-to-r from-white/90 via-white/75 to-transparent"></div>
+            <div class="relative z-10">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-sage-600 font-semibold">The life I imagine</p>
+              <h2 class="font-serif italic text-4xl text-sage-900 mt-1">Vision Board</h2>
+              <p class="text-sm text-sage-700 mt-1.5 max-w-xs">Mỗi ngày một chút, theo cách của mình.</p>
+            </div>
+            <a href="#areas-of-life-section" class="relative z-10 self-start inline-flex items-center gap-1.5 mt-4 bg-sage-600 hover:bg-sage-700 text-white text-xs font-medium px-4 py-2 rounded-full transition shadow-sm">
+              <span>Chọn lĩnh vực</span>
+              <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Letter to myself -->
+          <div class="glass rounded-3xl p-6 flex items-center justify-between gap-4">
+            <div class="space-y-2">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-sage-500 font-semibold">A letter to myself</p>
+              <h3 class="font-serif italic text-2xl text-sage-800">Gửi mình,</h3>
+              <p id="letter-preview" class="text-xs text-sage-600 line-clamp-2 max-w-xs">Điều gì mình muốn nhớ khi nhìn lại năm nay?</p>
+              <button onclick="openLetterModal()" class="inline-flex items-center gap-1 text-xs bg-white/80 hover:bg-white border border-sage-200 px-3.5 py-1.5 rounded-full text-sage-700 font-medium transition">
+                Viết vài dòng ↗
+              </button>
+            </div>
+            <div class="w-20 h-24 bg-white p-1.5 rounded-lg shadow-sm rotate-3 shrink-0 border border-sage-100">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=200&q=80" alt="Letter" class="w-full h-16 object-cover rounded-sm" onerror="this.src='https://placehold.co/120x100/cddbd2/293830?text=2027'">
+              <p class="font-serif italic text-[10px] text-center text-sage-500 mt-1">2027</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collage Grid -->
+        <div class="lg:col-span-7 glass rounded-3xl p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span id="vision-count" class="text-xs text-sage-600 font-medium">0 ảnh</span>
+            <div class="flex items-center gap-2">
+              <button onclick="openVisionModal()" class="bg-sage-600 hover:bg-sage-700 text-white text-xs font-medium px-3.5 py-1.5 rounded-full transition">+ Thêm ảnh</button>
+            </div>
+          </div>
+          <div id="vision-collage-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-[340px] overflow-y-auto pr-1">
+            <!-- JS renders collage -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Areas of life / Bánh xe mục tiêu -->
+      <div id="areas-of-life-section" class="glass rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-2">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-sage-500 font-semibold">Areas of life</p>
+            <h2 class="font-serif italic text-3xl text-sage-800">Bánh xe mục tiêu</h2>
+            <p class="text-xs text-sage-600 mt-1">10 lĩnh vực cốt lõi tạo nên sự cân bằng. Màu đậm thể hiện tỷ lệ mục tiêu đã đạt.</p>
+          </div>
+          <div class="text-sm font-medium text-sage-700" id="wheel-summary-badge">0 / 0 đã đạt</div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- 10 Areas List -->
+          <div id="areas-list-grid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- JS renders 10 areas -->
+          </div>
+          <!-- SVG Wheel Chart -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="relative w-72 h-72 sm:w-80 sm:h-80">
+              <svg id="wheel-svg" viewBox="-150 -150 300 300" class="w-full h-full drop-shadow-sm">
+                <!-- JS renders 10 SVG sectors -->
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span id="wheel-center-ratio" class="font-serif text-3xl font-semibold text-sage-800">0 / 0</span>
+                <span class="text-[10px] uppercase tracking-widest text-sage-500 font-semibold">Đã đạt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 Areas Visual Boards (Mười lĩnh vực) -->
+      <div class="space-y-4">
+        <div class="flex items-end justify-between border-b border-sage-300/40 pb-2">
+          <h2 class="font-serif italic text-3xl text-sage-800">Mười lĩnh vực</h2>
+          <span class="text-xs text-sage-600">Bấm vào từng ảnh để đổi hình minh họa</span>
+        </div>
+        <div id="ten-areas-boards" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- JS renders 10 area cards with 3 photos each -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GOALS ==================== -->
+    <section id="tab-goals" class="tab-section hidden space-y-6 animate-fade-up">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 glass rounded-3xl p-6 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-sage-500 font-semibold">My Year / 2027</p>
+            <h2 class="font-serif italic text-4xl text-sage-800 mt-1">My Goals</h2>
+            <button onclick="openGoalModal()" class="mt-4 bg-sage-600 hover:bg-sage-700 text-white text-xs sm:text-sm font-medium px-4 py-2 rounded-full transition">+ Thêm mục tiêu</button>
+          </div>
+          <div class="hidden sm:block w-36 h-24 rounded-2xl overflow-hidden shadow-sm border border-white">
+            <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=300&q=80" alt="Goals" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x200/e5ece8/293830?text=Goals'">
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 glass rounded-3xl p-6 flex flex-col justify-center">
+          <h3 class="font-serif italic text-2xl text-sage-800 mb-3">Hành trình năm nay</h3>
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div class="glass-soft rounded-2xl p-3">
+              <p id="goals-stat-total" class="font-serif text-3xl text-sage-800 font-semibold">0</p>
+              <p class="text-[11px] text-sage-600">Mục tiêu</p>
+            </div>
+            <div class="glass-soft rounded-2xl p-3">
+              <p id="goals-stat-done" class="font-serif text-3xl text-sage-600 font-semibold">0</p>
+              <p class="text-[11px] text-sage-600">Đã đạt</p>
+            </div>
+            <div class="glass-soft rounded-2xl p-3">
+              <p id="goals-stat-steps" class="font-serif text-3xl text-sage-800 font-semibold">0/0</p>
+              <p class="text-[11px] text-sage-600">Bước đã xong</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="glass rounded-2xl p-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+        <div class="flex items-center gap-1 bg-sage-100/70 p-1 rounded-full self-start">
+          <button class="goal-filter-pill px-3.5 py-1 rounded-full text-xs font-medium bg-sage-600 text-white" onclick="setGoalTabFilter('all', this)">Mục tiêu</button>
+          <button class="goal-filter-pill px-3.5 py-1 rounded-full text-xs font-medium text-sage-700" onclick="setGoalTabFilter('inprogress', this)">Đang làm</button>
+          <button class="goal-filter-pill px-3.5 py-1 rounded-full text-xs font-medium text-sage-700" onclick="setGoalTabFilter('done', this)">Đã đạt</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="goal-search" oninput="renderGoals()" type="text" placeholder="Tìm mục tiêu..." class="bg-white/80 border border-sage-200 rounded-full px-3.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-400">
+          <select id="goal-area-filter" onchange="renderGoals()" class="bg-white/80 border border-sage-200 rounded-full px-3 py-1.5 text-xs focus:outline-none">
+            <option value="all">Tất cả lĩnh vực</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Goals List -->
+      <div id="goals-list" class="space-y-4">
+        <!-- JS renders goal cards -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ACTION ==================== -->
+    <section id="tab-action" class="tab-section hidden space-y-6 animate-fade-up">
+      <!-- Top Row: Vinyl Player, My Checklist, Week Ring -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 glass rounded-3xl p-5 flex items-center gap-4">
+          <div id="action-vinyl" class="w-16 h-16 rounded-full vinyl-spin vinyl-paused shrink-0 shadow flex items-center justify-center"
+               style="background: repeating-radial-gradient(#1f2924 0, #1f2924 2px, #2f3e37 3px, #1b241f 5px);">
+            <div class="w-6 h-6 rounded-full bg-cream-100 border border-sage-300"></div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-[10px] uppercase tracking-widest text-sage-500 font-semibold">Now Playing</p>
+            <h3 class="font-serif italic text-2xl text-sage-800 truncate">Daily Plan</h3>
+            <p class="text-xs text-sage-600">Âm thanh nhẹ nhàng · Focus</p>
+          </div>
+          <button onclick="toggleActionMusic()" id="action-music-btn" class="w-9 h-9 rounded-full bg-sage-600 text-white flex items-center justify-center shadow hover:bg-sage-700 transition">
+            <i data-lucide="play" class="w-4 h-4 ml-0.5"></i>
+          </button>
+        </div>
+
+        <div class="lg:col-span-5 glass rounded-3xl p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-serif italic text-xl text-sage-800">My Checklist</h3>
+            <span class="text-[11px] text-sage-500">Ưu tiên</span>
+          </div>
+          <div id="action-mini-checklist" class="space-y-1.5 text-xs">
+            <!-- JS renders top 3 pending tasks -->
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 glass rounded-3xl p-5 flex items-center justify-between">
+          <div>
+            <p class="text-[10px] uppercase tracking-widest text-sage-500 font-semibold">Tiến độ</p>
+            <p id="action-stat-done-text" class="text-xs text-sage-700 mt-1">0/0 hoàn thành</p>
+          </div>
+          <div class="relative w-16 h-16">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(126,159,139,0.22)" stroke-width="11"/>
+              <circle id="action-progress-ring" class="tick-ring" cx="50" cy="50" r="38" fill="none" stroke="#496756" stroke-width="11" stroke-dasharray="238.76" stroke-dashoffset="238.76" stroke-linecap="round"/>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span id="action-progress-pct" class="text-xs font-bold text-sage-800">0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Pastel Stat Pills -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="rounded-2xl px-4 py-3 flex items-center justify-between border border-rose-200/80 text-rose-900 shadow-sm"
+             style="background: linear-gradient(90deg, #ffe0e6 0%, #fff0f3 100%);">
+          <span class="text-xs font-semibold flex items-center gap-1.5"><i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Quá hạn</span>
+          <span id="stat-overdue" class="font-bold text-sm bg-white/80 px-2.5 py-0.5 rounded-full">0</span>
+        </div>
+        <div class="rounded-2xl px-4 py-3 flex items-center justify-between border border-amber-200/80 text-amber-900 shadow-sm"
+             style="background: linear-gradient(90deg, #fff1c9 0%, #fff9e6 100%);">
+          <span class="text-xs font-semibold flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5"></i> Còn làm hôm nay</span>
+          <span id="stat-today-pending" class="font-bold text-sm bg-white/80 px-2.5 py-0.5 rounded-full">0</span>
+        </div>
+        <div class="rounded-2xl px-4 py-3 flex items-center justify-between border border-sage-200/90 text-sage-900 shadow-sm"
+             style="background: linear-gradient(90deg, #d6eae0 0%, #eef6f1 100%);">
+          <span class="text-xs font-semibold flex items-center gap-1.5"><i data-lucide="check-check" class="w-3.5 h-3.5"></i> Đã hoàn thành</span>
+          <span id="stat-completed" class="font-bold text-sm bg-white/80 px-2.5 py-0.5 rounded-full">0</span>
+        </div>
+      </div>
+
+      <!-- View Switcher -->
+      <div class="glass rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-1 bg-sage-100/70 p-1 rounded-full">
+          <button onclick="setActionView('all', this)" class="action-view-btn px-3.5 py-1 rounded-full text-xs font-medium bg-sage-600 text-white">Tất cả việc</button>
+          <button onclick="setActionView('day', this)" class="action-view-btn px-3.5 py-1 rounded-full text-xs font-medium text-sage-700">Ngày</button>
+          <button onclick="setActionView('month', this)" class="action-view-btn px-3.5 py-1 rounded-full text-xs font-medium text-sage-700">Tháng</button>
+        </div>
+        <button onclick="openTaskModal()" class="bg-sage-600 hover:bg-sage-700 text-white text-xs font-medium px-4 py-1.5 rounded-full transition">+ Thêm việc</button>
+      </div>
+
+      <!-- Monthly Calendar View (Hidden by default) -->
+      <div id="action-calendar-card" class="hidden glass rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="calendar-month-title" class="font-serif italic text-2xl text-sage-800">Tháng 09 / 2027</h3>
+          <div class="flex items-center gap-1.5">
+            <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-full glass-soft hover:bg-white flex items-center justify-center text-sage-700">‹</button>
+            <button onclick="selectCalendarDate(getTodayISO())" class="px-3 h-8 rounded-full glass-soft hover:bg-white text-xs font-medium text-sage-700">Hôm nay</button>
+            <button onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-full glass-soft hover:bg-white flex items-center justify-center text-sage-700">›</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-sage-500 mb-2">
+          <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div>
+        </div>
+        <div id="action-calendar-grid" class="grid grid-cols-7 gap-1.5">
+          <!-- JS renders calendar days -->
+        </div>
+      </div>
+
+      <!-- Tasks List -->
+      <div class="glass rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="action-list-title" class="font-serif italic text-2xl text-sage-800">Danh sách công việc</h3>
+          <span id="action-list-count" class="text-xs text-sage-500">0 việc</span>
+        </div>
+        <div id="action-tasks-list" class="space-y-2.5">
+          <!-- JS renders task items -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: HABITS ==================== -->
+    <section id="tab-habits" class="tab-section hidden space-y-6 animate-fade-up">
+      <!-- Header Daily Rituals -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 relative rounded-3xl p-6 overflow-hidden shadow-md border border-white/80 flex items-center justify-between gap-6"
+             style="background: url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;">
+          <div class="absolute inset-0 bg-gradient-to-r from-sage-900/80 via-sage-900/55 to-sage-800/35"></div>
+          <div class="relative z-10 text-white">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-sage-200 font-semibold">Little by little</p>
+            <h2 class="font-serif italic text-4xl text-white mt-1">Daily Rituals</h2>
+            <p class="text-xs text-sage-100/90 mt-1">Chăm sóc từng thói quen nhỏ mỗi ngày.</p>
+            <button onclick="openHabitModal()" class="mt-4 bg-white/95 hover:bg-white text-sage-900 text-xs font-semibold px-4 py-2 rounded-full transition shadow">+ Thói quen</button>
+          </div>
+          <div class="relative z-10 w-24 h-24 shrink-0 bg-white/90 rounded-full p-1 shadow-lg">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(126,159,139,0.25)" stroke-width="10"/>
+              <circle id="habits-week-ring" class="tick-ring" cx="50" cy="50" r="40" fill="none" stroke="#3c5346" stroke-width="10" stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="habits-week-pct" class="font-semibold text-lg text-sage-900">0%</span>
+              <span class="text-[9px] text-sage-600">tuần này</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 glass rounded-3xl p-6 flex flex-col justify-between">
+          <p class="text-xs font-semibold text-sage-700 mb-2">Số thói quen đã làm (T2 – CN)</p>
+          <div id="habits-bar-chart" class="flex items-end justify-between h-24 gap-2 pt-2">
+            <!-- JS renders bars -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Habit Matrix: Nhịp thói quen -->
+      <div class="glass rounded-3xl p-5 sm:p-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-serif italic text-2xl text-sage-800">Nhịp thói quen</h3>
+          <span id="habits-matrix-summary" class="text-xs text-sage-600 font-medium">0 / 0 lượt</span>
+        </div>
+        <table class="w-full min-w-[540px] text-sm">
+          <thead>
+            <tr class="text-xs text-sage-500 border-b border-sage-200/60">
+              <th class="text-left py-2 font-medium w-1/3">Thói quen</th>
+              <th class="py-2 font-medium">T2</th>
+              <th class="py-2 font-medium">T3</th>
+              <th class="py-2 font-medium">T4</th>
+              <th class="py-2 font-medium">T5</th>
+              <th class="py-2 font-medium">T6</th>
+              <th class="py-2 font-medium">T7</th>
+              <th class="py-2 font-medium">CN</th>
+              <th class="py-2 w-8"></th>
+            </tr>
+          </thead>
+          <tbody id="habits-full-matrix" class="divide-y divide-sage-200/40">
+            <!-- JS renders full habit matrix -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Weekly Garden: Vườn thói quen -->
+      <div class="glass rounded-3xl p-5 sm:p-6">
+        <div class="flex items-end justify-between mb-5">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-sage-500 font-semibold">Weekly Garden</p>
+            <h3 class="font-serif italic text-3xl text-sage-800">Vườn thói quen</h3>
+            <p class="text-xs text-sage-600 mt-0.5">Mỗi ngày bạn thực hiện, bông hoa sẽ lớn thêm một chút.</p>
+          </div>
+          <div class="glass-soft rounded-2xl px-4 py-2 text-center">
+            <span id="garden-total-count" class="font-serif text-2xl font-semibold text-sage-800">0</span>
+            <p class="text-[10px] text-sage-600">lượt tuần</p>
+          </div>
+        </div>
+        <div id="habits-garden-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <!-- JS renders SVG blooming flowers -->
+        </div>
+      </div>
+
+      <!-- Mood Calendar & Palette -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 glass rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-serif italic text-xl text-sage-800">Lịch cảm xúc</h3>
+            <span id="mood-month-label" class="text-xs text-sage-500">Tháng này</span>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] text-sage-500 mb-1.5">
+            <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div>
+          </div>
+          <div id="mood-calendar-grid" class="grid grid-cols-7 gap-1.5">
+            <!-- JS renders mood calendar -->
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-sage-500 font-semibold">My Mood Palette</p>
+            <h3 class="font-serif italic text-3xl text-sage-800 mt-1">Hôm nay của bạn mang màu gì?</h3>
+            <p class="text-xs text-sage-600 mt-1">Chọn một sắc thái cảm xúc để lưu vào nhật ký ngày hôm nay.</p>
+          </div>
+          <div id="habits-mood-palette" class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-5">
+            <!-- JS renders large mood cards -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-section hidden space-y-6 animate-fade-up">
+      <div class="glass rounded-3xl p-6">
+        <p class="text-[10px] uppercase tracking-[0.2em] text-sage-500 font-semibold">Year Overview / 2027</p>
+        <h2 class="font-serif italic text-4xl text-sage-800 mt-1">Tổng quan hành trình</h2>
+        <p class="text-sm text-sage-600 mt-1">Nhìn lại toàn bộ tiến độ mục tiêu, thói quen và cảm xúc của bạn.</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-3xl p-5">
+          <p class="text-xs text-sage-500 font-medium">Mục tiêu đạt được</p>
+          <p id="dash-goals" class="font-serif text-4xl text-sage-800 font-semibold mt-2">0/0</p>
+          <p id="dash-goals-pct" class="text-xs text-sage-600 mt-1">0% hoàn thành</p>
+        </div>
+        <div class="glass rounded-3xl p-5">
+          <p class="text-xs text-sage-500 font-medium">Công việc hoàn thành</p>
+          <p id="dash-tasks" class="font-serif text-4xl text-sage-800 font-semibold mt-2">0/0</p>
+          <p id="dash-tasks-pct" class="text-xs text-sage-600 mt-1">0% hoàn thành</p>
+        </div>
+        <div class="glass rounded-3xl p-5">
+          <p class="text-xs text-sage-500 font-medium">Thói quen tuần này</p>
+          <p id="dash-habits" class="font-serif text-4xl text-sage-800 font-semibold mt-2">0/0</p>
+          <p id="dash-habits-pct" class="text-xs text-sage-600 mt-1">0% duy trì</p>
+        </div>
+        <div class="glass rounded-3xl p-5">
+          <p class="text-xs text-sage-500 font-medium">Ngày đã ghi cảm xúc</p>
+          <p id="dash-moods" class="font-serif text-4xl text-sage-800 font-semibold mt-2">0</p>
+          <p class="text-xs text-sage-600 mt-1">khoảnh khắc đã lưu</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Mood Distribution -->
+        <div class="glass rounded-3xl p-6">
+          <h3 class="font-serif italic text-2xl text-sage-800 mb-4">Phân bố cảm xúc</h3>
+          <div id="dash-mood-bars" class="space-y-3">
+            <!-- JS renders mood distribution -->
+          </div>
+        </div>
+
+        <!-- 10 Areas Progress -->
+        <div class="glass rounded-3xl p-6">
+          <h3 class="font-serif italic text-2xl text-sage-800 mb-4">Tiến độ theo 10 lĩnh vực</h3>
+          <div id="dash-areas-bars" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+            <!-- JS renders 10 areas progress bars -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Add Task Modal -->
+  <div id="modal-task" class="fixed inset-0 z-50 hidden items-center justify-center bg-sage-900/30 backdrop-blur-sm p-4">
+    <div class="glass-strong rounded-3xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif italic text-2xl text-sage-800">Thêm công việc mới</h3>
+        <button onclick="closeModal('modal-task')" class="w-8 h-8 rounded-full hover:bg-sage-100 flex items-center justify-center text-sage-600">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <input id="input-task-title" type="text" placeholder="Tên công việc..." class="w-full bg-white/90 border border-sage-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-sage-400">
+        <select id="input-task-area" class="w-full bg-white/90 border border-sage-200 rounded-xl px-4 py-2.5 focus:outline-none"></select>
+        <input id="input-task-date" type="date" class="w-full bg-white/90 border border-sage-200 rounded-xl px-4 py-2.5 focus:outline-none">
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-task')" class="px-4 py-2 rounded-full text-xs font-medium text-sage-600 hover:bg-sage-100">Hủy</button>
+        <button onclick="saveNewTask()" class="px-5 py-2 rounded-full text-xs font-medium bg-sage-600 hover:bg-sage-700 text-white">Lưu việc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Goal Modal -->
+  <div id="modal-goal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sage-900/30 backdrop-blur-sm p-4">
+    <div class="glass-strong rounded-3xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif italic text-2xl text-sage-800">Thêm mục tiêu 2027</h3>
+        <button onclick="closeModal('modal-goal')" class="w-8 h-8 rounded-full hover:bg-sage-100 flex items-center justify-center text-sage-600">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <input id="input-goal-title" type="text" placeholder="Tên mục tiêu..." class="w-full bg-white/90 border border-sage-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-sage-400">
+        <input id="input-goal-desc" type="text" placeholder="Mô tả ngắn / lý do..." class="w-full bg-white/90 border border-sage-200 rounded-xl px-4 py-2.5 focus:outline-none">
+        <select id="input-goal-area" class="w-full bg-white/90 border border-sage-200 rounded-xl px-4 py-2.5 focus:outline-none"></select>
+        <input id="input-goal-image" type="text" placeholder="Link ảnh minh họa (tùy chọn)" class="w-full bg-white/90 border border-sage-200 rounded-xl px-4 py-2.5 focus:outline-none">
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-goal')" class="px-4 py-2 rounded-full text-xs font-medium text-sage-600 hover:bg-sage-100">Hủy</button>
+        <button onclick="saveNewGoal()" class="px-5 py-2 rounded-full text-xs font-medium bg-sage-600 hover:bg-sage-700 text-white">Thêm mục tiêu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Habit Modal -->
+  <div id="modal-habit" class="fixed inset-0 z-50 hidden items-center justify-center bg-sage-900/30 backdrop-blur-sm p-4">
+    <div class="glass-strong rounded-3xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif italic text-2xl text-sage-800">Thêm thói quen mới</h3>
+        <button onclick="closeModal('modal-habit')" class="w-8 h-8 rounded-full hover:bg-sage-100 flex items-center justify-center text-sage-600">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <input id="input-habit-title" type="text" placeholder="VD: Thiền 10 phút mỗi sáng..." class="w-full bg-white/90 border border-sage-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-sage-400">
+        <div class="flex items-center gap-2 text-xs text-sage-600">
+          <span>Chọn màu hoa:</span>
+          <input id="input-habit-color" type="color" value="#6b9ac4" class="w-8 h-8 rounded-lg border border-sage-200 cursor-pointer">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-habit')" class="px-4 py-2 rounded-full text-xs font-medium text-sage-600 hover:bg-sage-100">Hủy</button>
+        <button onclick="saveNewHabit()" class="px-5 py-2 rounded-full text-xs font-medium bg-sage-600 hover:bg-sage-700 text-white">Lưu thói quen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Letter Modal -->
+  <div id="modal-letter" class="fixed inset-0 z-50 hidden items-center justify-center bg-sage-900/30 backdrop-blur-sm p-4">
+    <div class="glass-strong rounded-3xl w-full max-w-lg p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif italic text-2xl text-sage-800">Gửi mình của cuối năm 2027</h3>
+        <button onclick="closeModal('modal-letter')" class="w-8 h-8 rounded-full hover:bg-sage-100 flex items-center justify-center text-sage-600">✕</button>
+      </div>
+      <textarea id="input-letter-text" rows="5" class="w-full bg-white/90 border border-sage-200 rounded-2xl p-4 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400" placeholder="Điều gì mình muốn nhớ khi nhìn lại năm nay?"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modal-letter')" class="px-4 py-2 rounded-full text-xs font-medium text-sage-600 hover:bg-sage-100">Đóng</button>
+        <button onclick="saveLetter()" class="px-5 py-2 rounded-full text-xs font-medium bg-sage-600 hover:bg-sage-700 text-white">Lưu thư</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vision Image Modal -->
+  <div id="modal-vision" class="fixed inset-0 z-50 hidden items-center justify-center bg-sage-900/30 backdrop-blur-sm p-4">
+    <div class="glass-strong rounded-3xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif italic text-2xl text-sage-800">Thêm ảnh vào Vision Board</h3>
+        <button onclick="closeModal('modal-vision')" class="w-8 h-8 rounded-full hover:bg-sage-100 flex items-center justify-center text-sage-600">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <input id="input-vision-url" type="text" placeholder="Dán đường dẫn ảnh (URL)..." class="w-full bg-white/90 border border-sage-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-sage-400">
+        <div class="text-center text-xs text-sage-500">hoặc tải ảnh từ máy tính</div>
+        <input id="input-vision-file" type="file" accept="image/*" class="w-full text-xs text-sage-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-sage-100 file:text-sage-700 hover:file:bg-sage-200">
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-vision')" class="px-4 py-2 rounded-full text-xs font-medium text-sage-600 hover:bg-sage-100">Hủy</button>
+        <button onclick="saveVisionImage()" class="px-5 py-2 rounded-full text-xs font-medium bg-sage-600 hover:bg-sage-700 text-white">Thêm ảnh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center bg-sage-900/30 backdrop-blur-sm p-4">
+    <div class="glass-strong rounded-3xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif italic text-2xl text-sage-800">Thiết lập</h3>
+        <button onclick="closeModal('modal-settings')" class="w-8 h-8 rounded-full hover:bg-sage-100 flex items-center justify-center text-sage-600">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <label class="block text-xs text-sage-600 font-medium">Tên của bạn</label>
+        <input id="input-user-name" type="text" class="w-full bg-white/90 border border-sage-200 rounded-xl px-4 py-2.5 focus:outline-none">
+        <div class="pt-3 border-t border-sage-200/60 flex items-center justify-between">
+          <span class="text-xs text-rose-700">Khôi phục dữ liệu mẫu ban đầu</span>
+          <button onclick="resetAllData()" class="px-3 py-1.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-medium">Reset</button>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="saveSettings()" class="px-5 py-2 rounded-full text-xs font-medium bg-sage-600 hover:bg-sage-700 text-white">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden glass-strong rounded-full px-4 py-2 text-xs font-medium text-sage-800 shadow-lg border border-sage-200"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'breathe_2027_state_v1';
+
+    const AREAS = [
+      { id: 'career', num: '01', name: 'Sự nghiệp', color: '#4f7c6e' },
+      { id: 'finance', num: '02', name: 'Tài chính', color: '#c48f45' },
+      { id: 'health', num: '03', name: 'Sức khỏe thể chất', color: '#6b9ac4' },
+      { id: 'relation', num: '04', name: 'Mối quan hệ', color: '#d47c8a' },
+      { id: 'growth', num: '05', name: 'Phát triển bản thân', color: '#7e9f8b' },
+      { id: 'mental', num: '06', name: 'Sức khỏe tinh thần', color: '#9a84b8' },
+      { id: 'learning', num: '07', name: 'Giáo dục & Học tập', color: '#5b8ea8' },
+      { id: 'env', num: '08', name: 'Môi trường sống', color: '#a5b56d' },
+      { id: 'community', num: '09', name: 'Đóng góp cộng đồng', color: '#d6a25e' },
+      { id: 'joy', num: '10', name: 'Niềm vui & Giải trí', color: '#e08b6e' }
+    ];
+
+    const MOODS = [
+      { id: 'peace', name: 'Bình yên', color: '#8ab8a8', bg: '#e4f0ec' },
+      { id: 'grateful', name: 'Biết ơn', color: '#c9a96e', bg: '#f6efe0' },
+      { id: 'happy', name: 'Hạnh phúc', color: '#e2a378', bg: '#f9ece3' },
+      { id: 'energy', name: 'Năng lượng', color: '#7aa5d2', bg: '#e5eef8' },
+      { id: 'sad', name: 'Buồn', color: '#9da7b8', bg: '#eceff4' },
+      { id: 'tired', name: 'Mệt mỏi', color: '#b89da8', bg: '#f2eaed' }
+    ];
+
+    function getTodayISO() {
+      const d = new Date();
+      return d.toISOString().split('T')[0];
+    }
+
+    function createDefaultState() {
+      const today = getTodayISO();
+      return {
+        userName: 'Mai',
+        letter: 'Mong năm 2027 là một năm mình sống chậm lại, biết ơn từng điều nhỏ bé, kiên nhẫn với bản thân và luôn giữ được sự bình yên trong tâm trí.',
+        visionImages: [
+          'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1519999482648-25049ddd37b1?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=400&q=80'
+        ],
+        areaPhotos: {
+          career: [
+            'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=300&q=80'
+          ],
+          finance: [
+            'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=300&q=80'
+          ],
+          health: [
+            'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=300&q=80'
+          ],
+          relation: [
+            'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=300&q=80'
+          ],
+          growth: [
+            'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=300&q=80'
+          ],
+          mental: [
+            'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=300&q=80'
+          ],
+          learning: [
+            'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=300&q=80'
+          ],
+          env: [
+            'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=300&q=80'
+          ],
+          community: [
+            'https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=300&q=80'
+          ],
+          joy: [
+            'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=300&q=80',
+            'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=300&q=80'
+          ]
+        },
+        goals: [
+          {
+            id: 'g1', area: 'growth', title: 'Đọc 9 cuốn sách truyền cảm hứng',
+            desc: 'Tìm thêm chất liệu cho công việc sáng tạo và sự bình yên.',
+            image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80',
+            steps: [
+              { id: 's1', text: 'Lập danh sách 9 cuốn sách yêu thích', done: true },
+              { id: 's2', text: 'Đọc xong 5 cuốn đầu tiên', done: true },
+              { id: 's3', text: 'Viết cảm nhận về cuốn cuối', done: false }
+            ]
+          },
+          {
+            id: 'g2', area: 'env', title: 'Làm vườn nhỏ ở ban công',
+            desc: 'Có rau thơm và góc xanh thư giãn mỗi sáng.',
+            image: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=400&q=80',
+            steps: [
+              { id: 's4', text: 'Đo kệ ngoài trời', done: true },
+              { id: 's5', text: 'Chọn giống húng và bạc hà', done: false },
+              { id: 's6', text: 'Trồng đủ 6 chậu cây', done: false }
+            ]
+          },
+          {
+            id: 'g3', area: 'relation', title: 'Hẹn lại nhóm bạn đại học',
+            desc: 'Gặp gỡ, trò chuyện ngoài nhóm chat.',
+            image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=400&q=80',
+            steps: [
+              { id: 's7', text: 'Hỏi lịch từng người', done: true },
+              { id: 's8', text: 'Đặt bàn quán cà phê gần trường cũ', done: true },
+              { id: 's9', text: 'Tổ chức buổi gặp mặt ấm cúng', done: true }
+            ]
+          },
+          {
+            id: 'g4', area: 'health', title: 'Duy trì chạy bộ ven hồ',
+            desc: 'Nâng cao sức bền và hít thở không khí buổi sớm.',
+            image: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=400&q=80',
+            steps: [
+              { id: 's10', text: 'Chạy 3 lần/tuần trong tháng đầu', done: true },
+              { id: 's11', text: 'Hoàn thành cự ly 5km không nghỉ', done: true }
+            ]
+          },
+          {
+            id: 'g5', area: 'career', title: 'Giới thiệu dự án bằng tiếng Anh',
+            desc: 'Tự tin hơn khi giao tiếp với đối tác quốc tế.',
+            image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=400&q=80',
+            steps: [
+              { id: 's12', text: 'Soạn bài giới thiệu ngắn', done: true },
+              { id: 's13', text: 'Thu âm bản nói thử', done: false }
+            ]
+          },
+          {
+            id: 'g6', area: 'finance', title: 'Quỹ dự phòng 6 tháng chi tiêu',
+            desc: 'Tạo cảm giác an tâm về tài chính cá nhân.',
+            image: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=400&q=80',
+            steps: [
+              { id: 's14', text: 'Tổng hợp chi tiêu trung bình tháng', done: true },
+              { id: 's15', text: 'Tự động trích tiết kiệm mỗi tháng', done: true }
+            ]
+          }
+        ],
+        tasks: [
+          { id: 't1', title: 'Viết cảm nhận về cuốn cuối', area: 'growth', date: today, done: false },
+          { id: 't2', title: 'Gọi cho mẹ sau giờ làm', area: 'relation', date: today, done: false },
+          { id: 't3', title: 'Thu âm bản nói thử tiếng Anh', area: 'career', date: today, done: false },
+          { id: 't4', title: 'Chạy nhẹ ven hồ 20 phút', area: 'health', date: today, done: true },
+          { id: 't5', title: 'Đối chiếu chi tiêu tuần', area: 'finance', date: today, done: true },
+          { id: 't6', title: 'Gửi hai phương án bìa', area: 'community', date: '2026-12-20', done: false }
+        ],
+        habits: [
+          { id: 'h1', title: 'Uống nước sau khi dậy', color: '#5b8ea8', days: [true, true, true, true, false, false, false] },
+          { id: 'h2', title: 'Giãn cơ 10 phút', color: '#d484a5', days: [true, true, true, false, false, false, false] },
+          { id: 'h3', title: 'Đọc sách trước khi ngủ', color: '#d6b65e', days: [true, true, true, true, false, false, false] },
+          { id: 'h4', title: 'Viết ba dòng nhật ký', color: '#cf7d8a', days: [true, true, true, true, false, false, false] },
+          { id: 'h5', title: 'Ngủ trước 23 giờ', color: '#7fa1b8', days: [true, false, true, false, false, false, false] },
+          { id: 'h6', title: 'Không xem điện thoại khi ăn', color: '#c4a649', days: [true, true, true, true, false, false, false] }
+        ],
+        moods: {
+          [today]: 'peace'
+        }
+      };
+    }
+
+    let state = loadState();
+    let currentTab = 'home';
+    let goalTabFilter = 'all';
+    let actionView = 'all';
+    let selectedCalendarDate = getTodayISO();
+    let calendarMonth = new Date().getMonth();
+    let calendarYear = new Date().getFullYear();
+
+    // Pomodoro variables
+    let pomoSeconds = 25 * 60;
+    let pomoInterval = null;
+    let pomoRunning = false;
+    let actionMusicPlaying = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return createDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function getAreaObj(id) {
+      return AREAS.find(a => a.id === id) || AREAS[0];
+    }
+
+    function getMoodObj(id) {
+      return MOODS.find(m => m.id === id) || MOODS[0];
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-pill, .nav-pill-m').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        if (active) {
+          btn.className = btn.classList.contains('nav-pill')
+            ? 'nav-pill px-4 py-1.5 rounded-full text-sm font-medium bg-sage-600 text-white shadow-sm transition'
+            : 'nav-pill-m whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-sage-600 text-white shadow-sm transition';
+        } else {
+          btn.className = btn.classList.contains('nav-pill')
+            ? 'nav-pill px-4 py-1.5 rounded-full text-sm font-medium text-sage-700 hover:bg-white/70 transition'
+            : 'nav-pill-m whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium glass-soft text-sage-700 transition';
+        }
+      });
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderHeaderDates() {
+      const now = new Date();
+      const opts = { weekday: 'long', day: 'numeric', month: 'long' };
+      const str = now.toLocaleDateString('vi-VN', opts);
+      document.getElementById('today-date-label').textContent = str;
+      document.getElementById('home-date-italic').textContent = str;
+      document.getElementById('user-greeting').innerHTML = `${state.userName} · Hành trình cùng Breathe · 2027 · <span class="text-sage-600 font-medium">Đã lưu tự động</span>`;
+    }
+
+    function renderHome() {
+      const today = getTodayISO();
+      // Goals progress
+      const totalGoals = state.goals.length;
+      const doneGoals = state.goals.filter(g => g.steps.length > 0 && g.steps.every(s => s.done)).length;
+      const goalPct = totalGoals ? Math.round((doneGoals / totalGoals) * 100) : 0;
+      document.getElementById('home-goals-ratio').textContent = `${doneGoals} / ${totalGoals}`;
+      document.getElementById('home-goals-pct').textContent = `${goalPct}%`;
+      const ring = document.getElementById('home-goals-ring');
+      ring.style.strokeDashoffset = 251.2 - (251.2 * goalPct) / 100;
+
+      // Today tasks
+      const todayTasks = state.tasks.filter(t => t.date === today);
+      const tContainer = document.getElementById('home-today-tasks');
+      if (todayTasks.length === 0) {
+        tContainer.innerHTML = `<p class="text-xs text-sage-500 italic py-4 text-center">Hôm nay chưa có việc nào.</p>`;
+      } else {
+        tContainer.innerHTML = todayTasks.map(t => `
+          <label class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/60 cursor-pointer transition">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="w-4 h-4 accent-sage-600 rounded">
+            <span class="text-xs sm:text-sm ${t.done ? 'line-through text-sage-400' : 'text-sage-800'} flex-1">${t.title}</span>
+          </label>
+        `).join('');
+      }
+
+      // Quick habits matrix
+      const hBody = document.getElementById('home-habits-matrix');
+      hBody.innerHTML = state.habits.slice(0, 4).map(h => `
+        <tr>
+          <td class="py-1.5 pr-2 text-sage-700 truncate max-w-[110px]">${h.title}</td>
+          ${h.days.map((done, idx) => `
+            <td class="text-center py-1.5">
+              <button onclick="toggleHabitDay('${h.id}', ${idx})" class="w-5 h-5 rounded-full flex items-center justify-center mx-auto transition ${done ? 'bg-sage-600 text-white' : 'bg-sage-100/80 text-sage-300 hover:bg-sage-200'}">
+                <i data-lucide="check" class="w-3 h-3"></i>
+              </button>
+            </td>
+          `).join('')}
+        </tr>
+      `).join('');
+
+      // Week stats
+      const doneToday = todayTasks.filter(t => t.done).length;
+      document.getElementById('home-week-done-tasks').textContent = doneToday;
+      document.getElementById('home-week-total-tasks').textContent = todayTasks.length;
+
+      const totalHabitSlots = state.habits.length * 7;
+      const doneHabitSlots = state.habits.reduce((acc, h) => acc + h.days.filter(Boolean).length, 0);
+      const weekPct = totalHabitSlots ? Math.round((doneHabitSlots / totalHabitSlots) * 100) : 0;
+      document.getElementById('home-week-habit-summary').textContent = `${doneHabitSlots} / ${totalHabitSlots} lượt thói quen đã hoàn thành`;
+      document.getElementById('home-week-pct').textContent = `${weekPct}%`;
+      document.getElementById('home-week-ring').style.strokeDashoffset = 238.76 - (238.76 * weekPct) / 100;
+
+      // 7-Day bars
+      const dayLabels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+      const maxH = Math.max(state.habits.length, 1);
+      document.getElementById('home-week-bars').innerHTML = dayLabels.map((lbl, i) => {
+        const count = state.habits.reduce((acc, h) => acc + (h.days[i] ? 1 : 0), 0);
+        const heightPct = Math.max(12, Math.round((count / maxH) * 100));
+        return `
+          <div class="flex flex-col items-center gap-1 flex-1 h-full justify-end">
+            <div class="w-full max-w-[14px] rounded-full transition-all duration-500 ${count > 0 ? 'bg-sage-600' : 'bg-sage-200/70'}" style="height: ${heightPct}%"></div>
+            <span class="text-[9px] text-sage-500 font-medium">${lbl}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Mood chips
+      const todayMood = state.moods[today];
+      document.getElementById('home-mood-buttons').innerHTML = MOODS.map(m => `
+        <button onclick="setMood('${today}', '${m.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 border transition ${todayMood === m.id ? 'ring-2 ring-sage-600 shadow-sm' : 'opacity-85 hover:opacity-100'}"
+                style="background:${m.bg}; border-color:${m.color}; color:#293830;">
+          <span class="w-2.5 h-2.5 rounded-full" style="background:${m.color}"></span>
+          ${m.name}
+        </button>
+      `).join('');
+    }
+
+    function renderVision() {
+      document.getElementById('letter-preview').textContent = state.letter || 'Điều gì mình muốn nhớ khi nhìn lại năm nay?';
+      document.getElementById('vision-count').textContent = `${state.visionImages.length} ảnh`;
+
+      document.getElementById('vision-collage-grid').innerHTML = state.visionImages.map((url, idx) => `
+        <div class="relative group aspect-square rounded-2xl overflow-hidden bg-sage-100 border border-white shadow-sm">
+          <img src="${url}" alt="Vision ${idx}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/300x300/e5ece8/293830?text=Vision'">
+          <button onclick="removeVisionImage(${idx})" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/50 text-white text-xs opacity-0 group-hover:opacity-100 transition">✕</button>
+        </div>
+      `).join('');
+
+      // Areas of Life list & SVG Wheel
+      const totalGoals = state.goals.length;
+      const doneGoals = state.goals.filter(g => g.steps.length > 0 && g.steps.every(s => s.done)).length;
+      document.getElementById('wheel-summary-badge').textContent = `${doneGoals} / ${totalGoals} mục tiêu đã đạt`;
+      document.getElementById('wheel-center-ratio').textContent = `${doneGoals} / ${totalGoals}`;
+
+      document.getElementById('areas-list-grid').innerHTML = AREAS.map(a => {
+        const areaGoals = state.goals.filter(g => g.area === a.id);
+        const areaDone = areaGoals.filter(g => g.steps.length > 0 && g.steps.every(s => s.done)).length;
+        return `
+          <div class="glass-soft rounded-2xl px-4 py-2.5 flex items-center justify-between border border-white/70">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full text-[10px] font-bold flex items-center justify-center text-white" style="background:${a.color}">${a.num}</span>
+              <span class="text-xs font-medium text-sage-800">${a.name}</span>
+            </div>
+            <span class="text-xs font-semibold text-sage-600">${areaDone}/${areaGoals.length}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Render 10-sector SVG Wheel
+      const svg = document.getElementById('wheel-svg');
+      const sectors = AREAS.map((a, i) => {
+        const startAngle = (i * 36 - 90) * Math.PI / 180;
+        const endAngle = ((i + 1) * 36 - 90) * Math.PI / 180;
+        const rInner = 48;
+        const rOuterBg = 128;
+
+        const areaGoals = state.goals.filter(g => g.area === a.id);
+        const areaDone = areaGoals.filter(g => g.steps.length > 0 && g.steps.every(s => s.done)).length;
+        const ratio = areaGoals.length ? areaDone / areaGoals.length : 0.2;
+        const rOuterFill = rInner + (rOuterBg - rInner) * Math.max(ratio, 0.15);
+
+        const sectorPath = (r1, r2) => {
+          const x1 = Math.cos(startAngle) * r2, y1 = Math.sin(startAngle) * r2;
+          const x2 = Math.cos(endAngle) * r2, y2 = Math.sin(endAngle) * r2;
+          const x3 = Math.cos(endAngle) * r1, y3 = Math.sin(endAngle) * r1;
+          const x4 = Math.cos(startAngle) * r1, y4 = Math.sin(startAngle) * r1;
+          return `M ${x1} ${y1} A ${r2} ${r2} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${r1} ${r1} 0 0 0 ${x4} ${y4} Z`;
+        };
+
+        const midAngle = (startAngle + endAngle) / 2;
+        const lx = Math.cos(midAngle) * 140;
+        const ly = Math.sin(midAngle) * 140;
+
+        return `
+          <g>
+            <path d="${sectorPath(rInner, rOuterBg)}" fill="${a.color}" fill-opacity="0.16" stroke="#ffffff" stroke-width="2"/>
+            <path d="${sectorPath(rInner, rOuterFill)}" fill="${a.color}" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>
+            <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" fill="#496756" font-size="9" font-weight="600">${a.num}</text>
+          </g>
+        `;
+      }).join('');
+      svg.innerHTML = sectors;
+
+      // Render 10 Areas Visual Boards
+      const boardsEl = document.getElementById('ten-areas-boards');
+      if (boardsEl) {
+        boardsEl.innerHTML = AREAS.map(a => {
+          const photos = (state.areaPhotos && state.areaPhotos[a.id]) ? state.areaPhotos[a.id] : [];
+          return `
+            <div class="glass rounded-3xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full text-white" style="background:${a.color}">${a.num}</span>
+                  <h3 class="font-serif italic text-2xl text-sage-800">${a.name}</h3>
+                </div>
+                <span class="text-[10px] text-sage-500">3 ảnh</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                ${photos.map((url, idx) => `
+                  <div onclick="changeAreaPhoto('${a.id}', ${idx})" title="Bấm để thay ảnh" class="aspect-[4/3] rounded-xl overflow-hidden bg-sage-100 cursor-pointer group border border-white shadow-sm">
+                    <img src="${url}" alt="${a.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/300x220/cddbd2/293830?text=${encodeURIComponent(a.name)}'">
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function changeAreaPhoto(areaId, idx) {
+      const url = prompt('Dán đường dẫn ảnh (URL) mới cho lĩnh vực này:');
+      if (!url || !url.trim()) return;
+      if (!state.areaPhotos) state.areaPhotos = createDefaultState().areaPhotos;
+      state.areaPhotos[areaId][idx] = url.trim();
+      saveState(); renderVision(); showToast('Đã cập nhật ảnh lĩnh vực');
+    }
+
+    function openIntro() {
+      const el = document.getElementById('intro-overlay');
+      el.classList.remove('hidden'); el.classList.add('flex');
+    }
+    function closeIntro() {
+      const el = document.getElementById('intro-overlay');
+      el.classList.add('hidden'); el.classList.remove('flex');
+    }
+
+    function renderGoals() {
+      const totalGoals = state.goals.length;
+      const doneGoals = state.goals.filter(g => g.steps.length > 0 && g.steps.every(s => s.done)).length;
+      const totalSteps = state.goals.reduce((a, g) => a + g.steps.length, 0);
+      const doneSteps = state.goals.reduce((a, g) => a + g.steps.filter(s => s.done).length, 0);
+
+      document.getElementById('goals-stat-total').textContent = totalGoals;
+      document.getElementById('goals-stat-done').textContent = doneGoals;
+      document.getElementById('goals-stat-steps').textContent = `${doneSteps}/${totalSteps}`;
+
+      const search = (document.getElementById('goal-search').value || '').toLowerCase();
+      const areaFilter = document.getElementById('goal-area-filter').value;
+
+      const filtered = state.goals.filter(g => {
+        const isDone = g.steps.length > 0 && g.steps.every(s => s.done);
+        if (goalTabFilter === 'done' && !isDone) return false;
+        if (goalTabFilter === 'inprogress' && isDone) return false;
+        if (areaFilter !== 'all' && g.area !== areaFilter) return false;
+        if (search && !g.title.toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      const list = document.getElementById('goals-list');
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="glass rounded-3xl p-8 text-center text-sm text-sage-500">Không có mục tiêu nào phù hợp.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(g => {
+        const area = getAreaObj(g.area);
+        const sDone = g.steps.filter(s => s.done).length;
+        const pct = g.steps.length ? Math.round((sDone / g.steps.length) * 100) : 0;
+        const isDone = g.steps.length > 0 && sDone === g.steps.length;
+        return `
+          <div class="glass rounded-3xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-3 relative aspect-[4/3] rounded-2xl overflow-hidden bg-sage-100">
+              <img src="${g.image}" alt="${g.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/cddbd2/293830?text=Goal'">
+              <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/90 text-sage-800">${area.name}</span>
+            </div>
+            <div class="lg:col-span-4 space-y-2">
+              <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full ${isDone ? 'bg-sage-200 text-sage-800' : 'bg-amber-100 text-amber-800'}">${isDone ? 'Đã đạt' : 'Đang làm'}</span>
+              <h3 class="font-serif italic text-2xl text-sage-800">${g.title}</h3>
+              <p class="text-xs text-sage-600">${g.desc}</p>
+              <div class="pt-1">
+                <div class="flex justify-between text-[11px] text-sage-600 mb-1"><span>${sDone}/${g.steps.length} bước</span><span>${pct}%</span></div>
+                <div class="h-1.5 w-full bg-sage-200/70 rounded-full overflow-hidden">
+                  <div class="h-full bg-sage-600 rounded-full transition-all" style="width:${pct}%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 glass-soft rounded-2xl p-4 space-y-2">
+              <p class="text-[10px] uppercase tracking-widest text-sage-500 font-semibold">Action Steps</p>
+              ${g.steps.map(s => `
+                <label class="flex items-center gap-2 text-xs cursor-pointer">
+                  <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleGoalStep('${g.id}', '${s.id}')" class="accent-sage-600">
+                  <span class="${s.done ? 'line-through text-sage-400' : 'text-sage-800'}">${s.text}</span>
+                </label>
+              `).join('')}
+              <div class="flex gap-1.5 pt-1">
+                <input id="step-input-${g.id}" type="text" placeholder="+ Thêm bước..." class="flex-1 bg-white/80 border border-sage-200 rounded-full px-3 py-1 text-xs focus:outline-none">
+                <button onclick="addGoalStep('${g.id}')" class="bg-sage-600 text-white text-xs px-3 py-1 rounded-full hover:bg-sage-700">+</button>
+                <button onclick="deleteGoal('${g.id}')" title="Xóa mục tiêu" class="text-rose-500 hover:bg-rose-50 px-2 py-1 rounded-full text-xs">✕</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAction() {
+      const today = getTodayISO();
+      const total = state.tasks.length;
+      const done = state.tasks.filter(t => t.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const overdue = state.tasks.filter(t => !t.done && t.date < today).length;
+      const todayPending = state.tasks.filter(t => !t.done && t.date === today).length;
+
+      document.getElementById('action-stat-done-text').textContent = `${done}/${total} hoàn thành`;
+      document.getElementById('action-progress-pct').textContent = `${pct}%`;
+      document.getElementById('action-progress-ring').style.strokeDashoffset = 238.76 - (238.76 * pct) / 100;
+      document.getElementById('stat-overdue').textContent = overdue;
+      document.getElementById('stat-today-pending').textContent = todayPending;
+      document.getElementById('stat-completed').textContent = done;
+
+      // Mini checklist
+      const pending = state.tasks.filter(t => !t.done).slice(0, 3);
+      document.getElementById('action-mini-checklist').innerHTML = pending.length
+        ? pending.map(t => `<div class="flex items-center justify-between gap-2"><span class="truncate text-sage-800">• ${t.title}</span><span class="text-[10px] text-sage-500 shrink-0">${t.date}</span></div>`).join('')
+        : `<p class="text-sage-500 italic">Mọi việc đã xong!</p>`;
+
+      // Calendar toggle
+      const calCard = document.getElementById('action-calendar-card');
+      if (actionView === 'month') {
+        calCard.classList.remove('hidden');
+        renderActionCalendar();
+      } else {
+        calCard.classList.add('hidden');
+      }
+
+      // Tasks list filter
+      let listTasks = state.tasks;
+      let listTitle = 'Danh sách công việc';
+      if (actionView === 'day') {
+        listTasks = state.tasks.filter(t => t.date === today);
+        listTitle = `Việc hôm nay (${today})`;
+      } else if (actionView === 'month') {
+        listTasks = state.tasks.filter(t => t.date === selectedCalendarDate);
+        listTitle = `Việc ngày ${selectedCalendarDate}`;
+      }
+
+      document.getElementById('action-list-title').textContent = listTitle;
+      document.getElementById('action-list-count').textContent = `${listTasks.length} việc`;
+
+      const container = document.getElementById('action-tasks-list');
+      if (listTasks.length === 0) {
+        container.innerHTML = `<p class="text-xs text-sage-500 italic text-center py-6">Chưa có công việc nào trong mục này.</p>`;
+        return;
+      }
+      container.innerHTML = listTasks.map(t => {
+        const area = getAreaObj(t.area);
+        return `
+          <div class="glass-soft rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+            <label class="flex items-center gap-3 flex-1 cursor-pointer min-w-0">
+              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="w-4 h-4 accent-sage-600 rounded">
+              <div class="min-w-0">
+                <p class="text-sm font-medium ${t.done ? 'line-through text-sage-400' : 'text-sage-800'} truncate">${t.title}</p>
+                <p class="text-[11px] text-sage-500">${area.name} · ${t.date}</p>
+              </div>
+            </label>
+            <button onclick="deleteTask('${t.id}')" class="text-sage-400 hover:text-rose-500 text-xs px-2 py-1">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderActionCalendar() {
+      const title = document.getElementById('calendar-month-title');
+      title.textContent = `Tháng ${calendarMonth + 1} / ${calendarYear}`;
+
+      const firstDay = new Date(calendarYear, calendarMonth, 1).getDay(); // 0=Sun
+      const offset = (firstDay + 6) % 7; // Mon=0
+      const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+
+      let html = '';
+      for (let i = 0; i < offset; i++) html += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${calendarYear}-${String(calendarMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const count = state.tasks.filter(t => t.date === iso).length;
+        const isSelected = iso === selectedCalendarDate;
+        html += `
+          <button onclick="selectCalendarDate('${iso}')" class="rounded-xl p-2 text-center border transition ${isSelected ? 'bg-sage-600 text-white border-sage-600 shadow' : 'bg-white/60 hover:bg-white border-white text-sage-800'}">
+            <div class="text-xs font-semibold">${d}</div>
+            <div class="text-[9px] ${isSelected ? 'text-sage-100' : 'text-sage-500'}">${count > 0 ? count + ' việc' : '—'}</div>
+          </button>
+        `;
+      }
+      document.getElementById('action-calendar-grid').innerHTML = html;
+    }
+
+    function renderFlowerSVG(color, count) {
+      const scale = 0.45 + (count / 7) * 0.55;
+      const petals = Math.max(3, Math.min(7, count + 2));
+      let pHtml = '';
+      for (let i = 0; i < petals; i++) {
+        const angle = (i * 360) / petals;
+        pHtml += `<ellipse cx="0" cy="-14" rx="6" ry="12" fill="${color}" fill-opacity="0.82" transform="rotate(${angle})"/>`;
+      }
+      return `
+        <svg viewBox="-40 -50 80 100" class="w-16 h-20 mx-auto">
+          <path d="M 0 42 Q -2 20 0 0" stroke="#5d816c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="-8" cy="24" rx="7" ry="3.5" fill="#7e9f8b" transform="rotate(-25 -8 24)"/>
+          <g transform="translate(0, -4) scale(${scale.toFixed(2)})">
+            ${pHtml}
+            <circle cx="0" cy="0" r="5" fill="#f7e39c"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderHabits() {
+      const totalSlots = state.habits.length * 7;
+      const doneSlots = state.habits.reduce((acc, h) => acc + h.days.filter(Boolean).length, 0);
+      const pct = totalSlots ? Math.round((doneSlots / totalSlots) * 100) : 0;
+
+      document.getElementById('habits-week-pct').textContent = `${pct}%`;
+      document.getElementById('habits-week-ring').style.strokeDashoffset = 251.2 - (251.2 * pct) / 100;
+      document.getElementById('habits-matrix-summary').textContent = `${doneSlots} / ${totalSlots} lượt`;
+      document.getElementById('garden-total-count').textContent = doneSlots;
+
+      // Bar chart
+      const dayLabels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+      const maxH = Math.max(state.habits.length, 1);
+      document.getElementById('habits-bar-chart').innerHTML = dayLabels.map((lbl, i) => {
+        const count = state.habits.reduce((acc, h) => acc + (h.days[i] ? 1 : 0), 0);
+        const hPct = Math.max(12, Math.round((count / maxH) * 100));
+        return `
+          <div class="flex flex-col items-center gap-1 flex-1 h-full justify-end">
+            <span class="text-[10px] text-sage-600 font-semibold">${count}</span>
+            <div class="w-full max-w-[18px] rounded-full bg-sage-600/85 transition-all" style="height:${hPct}%"></div>
+            <span class="text-[10px] text-sage-500">${lbl}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Full matrix
+      document.getElementById('habits-full-matrix').innerHTML = state.habits.map(h => `
+        <tr>
+          <td class="py-2.5 font-medium text-sage-800">${h.title}</td>
+          ${h.days.map((done, i) => `
+            <td class="py-2.5 px-1 text-center">
+              <button onclick="toggleHabitDay('${h.id}', ${i})" class="w-full max-w-[54px] h-7 mx-auto rounded-lg flex items-center justify-center transition border ${done ? 'bg-sage-600 text-white border-sage-600' : 'bg-white/60 text-sage-300 border-sage-200 hover:bg-sage-100'}">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              </button>
+            </td>
+          `).join('')}
+          <td class="text-right"><button onclick="deleteHabit('${h.id}')" class="text-sage-400 hover:text-rose-500 text-xs">✕</button></td>
+        </tr>
+      `).join('');
+
+      // Weekly Garden
+      document.getElementById('habits-garden-grid').innerHTML = state.habits.map(h => {
+        const count = h.days.filter(Boolean).length;
+        return `
+          <div class="glass-soft rounded-2xl p-3 text-center flex flex-col justify-between border border-white">
+            ${renderFlowerSVG(h.color, count)}
+            <p class="text-[11px] font-medium text-sage-800 line-clamp-2 mt-1">${h.title}</p>
+            <span class="inline-block mt-2 text-[10px] font-semibold bg-white/80 px-2.5 py-0.5 rounded-full text-sage-700">✓ ${count} ngày</span>
+          </div>
+        `;
+      }).join('');
+
+      // Mood Calendar
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth();
+      const firstDay = new Date(y, m, 1).getDay();
+      const offset = (firstDay + 6) % 7;
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      document.getElementById('mood-month-label').textContent = `Tháng ${m + 1}/${y}`;
+      let cHtml = '';
+      for (let i = 0; i < offset; i++) cHtml += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const moodId = state.moods[iso];
+        const mObj = moodId ? MOODS.find(x => x.id === moodId) : null;
+        cHtml += `
+          <div class="aspect-square rounded-lg flex items-center justify-center text-[10px] font-medium border border-white/70"
+               style="background:${mObj ? mObj.bg : 'rgba(255,255,255,0.55)'}; color:${mObj ? '#293830' : '#7e9f8b'};">
+            ${d}
+          </div>
+        `;
+      }
+      document.getElementById('mood-calendar-grid').innerHTML = cHtml;
+
+      // Mood Palette
+      const today = getTodayISO();
+      const curMood = state.moods[today];
+      document.getElementById('habits-mood-palette').innerHTML = MOODS.map(md => `
+        <button onclick="setMood('${today}', '${md.id}')" class="rounded-2xl p-3 text-left border transition ${curMood === md.id ? 'ring-2 ring-sage-600 shadow' : 'hover:scale-[1.02]'}"
+                style="background:${md.bg}; border-color:${md.color}">
+          <span class="w-3 h-3 rounded-full inline-block mb-1" style="background:${md.color}"></span>
+          <p class="text-xs font-semibold text-sage-900">${md.name}</p>
+        </button>
+      `).join('');
+    }
+
+    function renderDashboard() {
+      const totalGoals = state.goals.length;
+      const doneGoals = state.goals.filter(g => g.steps.length > 0 && g.steps.every(s => s.done)).length;
+      const gPct = totalGoals ? Math.round((doneGoals / totalGoals) * 100) : 0;
+
+      const totalTasks = state.tasks.length;
+      const doneTasks = state.tasks.filter(t => t.done).length;
+      const tPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+      const totalH = state.habits.length * 7;
+      const doneH = state.habits.reduce((a, h) => a + h.days.filter(Boolean).length, 0);
+      const hPct = totalH ? Math.round((doneH / totalH) * 100) : 0;
+
+      document.getElementById('dash-goals').textContent = `${doneGoals}/${totalGoals}`;
+      document.getElementById('dash-goals-pct').textContent = `${gPct}% hoàn thành`;
+      document.getElementById('dash-tasks').textContent = `${doneTasks}/${totalTasks}`;
+      document.getElementById('dash-tasks-pct').textContent = `${tPct}% hoàn thành`;
+      document.getElementById('dash-habits').textContent = `${doneH}/${totalH}`;
+      document.getElementById('dash-habits-pct').textContent = `${hPct}% duy trì`;
+      document.getElementById('dash-moods').textContent = Object.keys(state.moods).length;
+
+      // Mood distribution
+      const moodValues = Object.values(state.moods);
+      const mTotal = moodValues.length || 1;
+      document.getElementById('dash-mood-bars').innerHTML = MOODS.map(md => {
+        const count = moodValues.filter(v => v === md.id).length;
+        const pct = Math.round((count / mTotal) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-medium text-sage-800">${md.name}</span>
+              <span class="text-sage-500">${count} ngày (${pct}%)</span>
+            </div>
+            <div class="h-2 w-full bg-sage-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all" style="width:${pct}%; background:${md.color}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 10 Areas Progress
+      document.getElementById('dash-areas-bars').innerHTML = AREAS.map(a => {
+        const ag = state.goals.filter(g => g.area === a.id);
+        const ad = ag.filter(g => g.steps.length > 0 && g.steps.every(s => s.done)).length;
+        const pct = ag.length ? Math.round((ad / ag.length) * 100) : 0;
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="text-sage-800">${a.num} · ${a.name}</span>
+              <span class="text-sage-500">${ad}/${ag.length}</span>
+            </div>
+            <div class="h-1.5 w-full bg-sage-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pct}%; background:${a.color}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderHeaderDates();
+      renderHome();
+      renderVision();
+      renderGoals();
+      renderAction();
+      renderHabits();
+      renderDashboard();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== INTERACTIONS ====================
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      saveState(); renderAll();
+    }
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveState(); renderAll(); showToast('Đã xóa công việc');
+    }
+    function toggleHabitDay(id, dayIdx) {
+      const h = state.habits.find(x => x.id === id);
+      if (h) h.days[dayIdx] = !h.days[dayIdx];
+      saveState(); renderAll();
+    }
+    function deleteHabit(id) {
+      state.habits = state.habits.filter(x => x.id !== id);
+      saveState(); renderAll(); showToast('Đã xóa thói quen');
+    }
+    function setMood(iso, moodId) {
+      state.moods[iso] = moodId;
+      saveState(); renderAll();
+      showToast(`Đã lưu cảm xúc: ${getMoodObj(moodId).name}`);
+    }
+    function toggleGoalStep(goalId, stepId) {
+      const g = state.goals.find(x => x.id === goalId);
+      if (!g) return;
+      const s = g.steps.find(x => x.id === stepId);
+      if (s) s.done = !s.done;
+      saveState(); renderAll();
+    }
+    function addGoalStep(goalId) {
+      const input = document.getElementById(`step-input-${goalId}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const g = state.goals.find(x => x.id === goalId);
+      g.steps.push({ id: 's' + Date.now(), text, done: false });
+      input.value = '';
+      saveState(); renderAll();
+    }
+    function deleteGoal(goalId) {
+      state.goals = state.goals.filter(x => x.id !== goalId);
+      saveState(); renderAll(); showToast('Đã xóa mục tiêu');
+    }
+    function removeVisionImage(idx) {
+      state.visionImages.splice(idx, 1);
+      saveState(); renderVision();
+    }
+
+    function setGoalTabFilter(filter, btn) {
+      goalTabFilter = filter;
+      document.querySelectorAll('.goal-filter-pill').forEach(b => {
+        b.className = 'goal-filter-pill px-3.5 py-1 rounded-full text-xs font-medium text-sage-700';
+      });
+      btn.className = 'goal-filter-pill px-3.5 py-1 rounded-full text-xs font-medium bg-sage-600 text-white';
+      renderGoals();
+    }
+
+    function setActionView(view, btn) {
+      actionView = view;
+      document.querySelectorAll('.action-view-btn').forEach(b => {
+        b.className = 'action-view-btn px-3.5 py-1 rounded-full text-xs font-medium text-sage-700';
+      });
+      btn.className = 'action-view-btn px-3.5 py-1 rounded-full text-xs font-medium bg-sage-600 text-white';
+      renderAction();
+    }
+
+    function changeCalendarMonth(delta) {
+      calendarMonth += delta;
+      if (calendarMonth < 0) { calendarMonth = 11; calendarYear--; }
+      if (calendarMonth > 11) { calendarMonth = 0; calendarYear++; }
+      renderActionCalendar();
+    }
+
+    function selectCalendarDate(iso) {
+      selectedCalendarDate = iso;
+      renderAction();
+    }
+
+    // ==================== MODALS ====================
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function openTaskModal() {
+      document.getElementById('input-task-date').value = getTodayISO();
+      openModal('modal-task');
+    }
+    function saveNewTask() {
+      const title = document.getElementById('input-task-title').value.trim();
+      if (!title) return;
+      state.tasks.unshift({
+        id: 't' + Date.now(),
+        title,
+        area: document.getElementById('input-task-area').value,
+        date: document.getElementById('input-task-date').value || getTodayISO(),
+        done: false
+      });
+      document.getElementById('input-task-title').value = '';
+      closeModal('modal-task'); saveState(); renderAll(); showToast('Đã thêm công việc mới');
+    }
+
+    function openGoalModal() { openModal('modal-goal'); }
+    function saveNewGoal() {
+      const title = document.getElementById('input-goal-title').value.trim();
+      if (!title) return;
+      state.goals.unshift({
+        id: 'g' + Date.now(),
+        title,
+        desc: document.getElementById('input-goal-desc').value.trim() || 'Mục tiêu quan trọng năm 2027.',
+        area: document.getElementById('input-goal-area').value,
+        image: document.getElementById('input-goal-image').value.trim() || 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=400&q=80',
+        steps: [{ id: 's' + Date.now(), text: 'Bước khởi đầu đầu tiên', done: false }]
+      });
+      document.getElementById('input-goal-title').value = '';
+      document.getElementById('input-goal-desc').value = '';
+      closeModal('modal-goal'); saveState(); renderAll(); showToast('Đã thêm mục tiêu mới');
+    }
+
+    function openHabitModal() { openModal('modal-habit'); }
+    function saveNewHabit() {
+      const title = document.getElementById('input-habit-title').value.trim();
+      if (!title) return;
+      state.habits.push({
+        id: 'h' + Date.now(),
+        title,
+        color: document.getElementById('input-habit-color').value,
+        days: [false, false, false, false, false, false, false]
+      });
+      document.getElementById('input-habit-title').value = '';
+      closeModal('modal-habit'); saveState(); renderAll(); showToast('Đã thêm thói quen mới');
+    }
+
+    function openLetterModal() {
+      document.getElementById('input-letter-text').value = state.letter;
+      openModal('modal-letter');
+    }
+    function saveLetter() {
+      state.letter = document.getElementById('input-letter-text').value.trim();
+      closeModal('modal-letter'); saveState(); renderVision(); showToast('Đã lưu bức thư gửi mình');
+    }
+
+    function openVisionModal() { openModal('modal-vision'); }
+    function saveVisionImage() {
+      const urlInput = document.getElementById('input-vision-url').value.trim();
+      const fileInput = document.getElementById('input-vision-file').files[0];
+      if (urlInput) {
+        state.visionImages.unshift(urlInput);
+        document.getElementById('input-vision-url').value = '';
+        closeModal('modal-vision'); saveState(); renderVision(); showToast('Đã thêm ảnh');
+      } else if (fileInput) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          state.visionImages.unshift(e.target.result);
+          closeModal('modal-vision'); saveState(); renderVision(); showToast('Đã tải ảnh lên');
+        };
+        reader.readAsDataURL(fileInput);
+      }
+    }
+
+    function openSettingsModal() {
+      document.getElementById('input-user-name').value = state.userName;
+      openModal('modal-settings');
+    }
+    function saveSettings() {
+      const name = document.getElementById('input-user-name').value.trim();
+      if (name) state.userName = name;
+      closeModal('modal-settings'); saveState(); renderAll(); showToast('Đã lưu thiết lập');
+    }
+    function resetAllData() {
+      state = createDefaultState();
+      saveState(); closeModal('modal-settings'); renderAll(); showToast('Đã khôi phục dữ liệu mẫu');
+    }
+
+    // ==================== POMODORO & MUSIC ====================
+    function updatePomoUI() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+      const s = String(pomoSeconds % 60).padStart(2, '0');
+      document.getElementById('pomodoro-display').textContent = `${m}:${s}`;
+    }
+
+    function togglePomodoro() {
+      const btn = document.getElementById('pomodoro-toggle-btn');
+      const vinyl = document.getElementById('home-vinyl');
+      if (pomoRunning) {
+        clearInterval(pomoInterval);
+        pomoRunning = false;
+        vinyl.classList.add('vinyl-paused');
+        btn.innerHTML = `<i data-lucide="play" class="w-4 h-4 ml-0.5"></i>`;
+      } else {
+        pomoRunning = true;
+        vinyl.classList.remove('vinyl-paused');
+        btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i>`;
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) { pomoSeconds--; updatePomoUI(); }
+          else { togglePomodoro(); showToast('Đã hoàn thành phiên tập trung!'); }
+        }, 1000);
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function resetPomodoro() {
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+      pomoSeconds = 25 * 60;
+      document.getElementById('home-vinyl').classList.add('vinyl-paused');
+      document.getElementById('pomodoro-toggle-btn').innerHTML = `<i data-lucide="play" class="w-4 h-4 ml-0.5"></i>`;
+      updatePomoUI();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setPomodoroMode(mins) {
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+      pomoSeconds = mins * 60;
+      document.getElementById('home-vinyl').classList.add('vinyl-paused');
+      document.getElementById('pomodoro-toggle-btn').innerHTML = `<i data-lucide="play" class="w-4 h-4 ml-0.5"></i>`;
+      updatePomoUI();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleActionMusic() {
+      actionMusicPlaying = !actionMusicPlaying;
+      const vinyl = document.getElementById('action-vinyl');
+      const btn = document.getElementById('action-music-btn');
+      if (actionMusicPlaying) {
+        vinyl.classList.remove('vinyl-paused');
+        btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i>`;
+      } else {
+        vinyl.classList.add('vinyl-paused');
+        btn.innerHTML = `<i data-lucide="play" class="w-4 h-4 ml-0.5"></i>`;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== INIT ====================
+    function populateAreaSelects() {
+      const opts = AREAS.map(a => `<option value="${a.id}">${a.num} · ${a.name}</option>`).join('');
+      document.getElementById('input-task-area').innerHTML = opts;
+      document.getElementById('input-goal-area').innerHTML = opts;
+      document.getElementById('goal-area-filter').innerHTML = `<option value="all">Tất cả lĩnh vực</option>` + opts;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateAreaSelects();
+      updatePomoUI();
+      switchTab('home');
+    });
+  </script>
+</body>
+</html>
